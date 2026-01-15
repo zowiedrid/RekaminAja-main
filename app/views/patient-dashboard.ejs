@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Dashboard – RekaminAja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </head>
+
+  <body class="bg-gray-900 text-gray-100 min-h-screen font-[Inter]">
+    <%- include('partials/navbar-patient') %>
+
+    <!-- Main Content with Sidebar Offset -->
+    <main class="ml-64 min-h-screen">
+      <div class="p-8 max-w-7xl mx-auto">
+        <!-- Header Section -->
+        <div class="mb-8">
+          <h1 class="text-4xl font-bold text-white mb-2">
+            <i class="fas fa-heart text-red-400 mr-2"></i>Selamat Datang, <%= patient.name %>
+          </h1>
+          <p class="text-gray-400"><i class="fas fa-id-card mr-2"></i>NIK: <%= patient.nik.substring(0, 4) %>****<%= patient.nik.substring(patient.nik.length - 4) %></p>
+        </div>
+
+        <!-- Primary Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+          <!-- Medical Records Card -->
+          <div class="bg-gradient-to-br from-emerald-900 to-emerald-800 rounded-xl p-6 border border-emerald-700 shadow-lg hover:shadow-emerald-900/50 transition">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 bg-emerald-500/20 rounded-lg flex items-center justify-center">
+                <i class="fas fa-file-medical text-emerald-400 text-xl"></i>
+              </div>
+              <span class="text-xs bg-emerald-600 text-white px-2 py-1 rounded-full">Updated</span>
+            </div>
+            <h3 class="text-3xl font-bold text-emerald-300 mb-1"><%= recordCount || 0 %></h3>
+            <p class="text-emerald-200 text-sm"><i class="fas fa-chart-line mr-1"></i>Rekam Medis</p>
+          </div>
+
+          <!-- Appointments Card -->
+          <div class="bg-gradient-to-br from-blue-900 to-blue-800 rounded-xl p-6 border border-blue-700 shadow-lg hover:shadow-blue-900/50 transition">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                <i class="fas fa-calendar-alt text-blue-400 text-xl"></i>
+              </div>
+              <span class="text-xs bg-blue-600 text-white px-2 py-1 rounded-full">Blockchain</span>
+            </div>
+            <h3 class="text-3xl font-bold text-blue-300 mb-1"><%= appointmentCount || 0 %></h3>
+            <p class="text-blue-200 text-sm"><i class="fas fa-tasks mr-1"></i>Appointments</p>
+          </div>
+
+          <!-- Prescriptions Card -->
+          <div class="bg-gradient-to-br from-purple-900 to-purple-800 rounded-xl p-6 border border-purple-700 shadow-lg hover:shadow-purple-900/50 transition">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                <i class="fas fa-prescription-bottle-alt text-purple-400 text-xl"></i>
+              </div>
+              <span class="text-xs bg-purple-600 text-white px-2 py-1 rounded-full">Blockchain</span>
+            </div>
+            <h3 class="text-3xl font-bold text-purple-300 mb-1"><%= prescriptionCount || 0 %></h3>
+            <p class="text-purple-200 text-sm"><i class="fas fa-pills mr-1"></i>Resep Obat</p>
+          </div>
+
+          <!-- Lab Results Card -->
+          <div class="bg-gradient-to-br from-cyan-900 to-cyan-800 rounded-xl p-6 border border-cyan-700 shadow-lg hover:shadow-cyan-900/50 transition">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 bg-cyan-500/20 rounded-lg flex items-center justify-center">
+                <i class="fas fa-flask text-cyan-400 text-xl"></i>
+              </div>
+              <span class="text-xs bg-cyan-600 text-white px-2 py-1 rounded-full">Blockchain</span>
+            </div>
+            <h3 class="text-3xl font-bold text-cyan-300 mb-1"><%= labResultCount || 0 %></h3>
+            <p class="text-cyan-200 text-sm"><i class="fas fa-vial mr-1"></i>Hasil Lab</p>
+          </div>
+        </div>
+
+        <!-- Quick Actions Section -->
+        <div class="bg-gray-800 rounded-xl p-6 border border-gray-700 mb-8">
+          <h2 class="text-xl font-bold text-white mb-4"><i class="fas fa-bolt text-yellow-400 mr-2"></i>Aksi Cepat</h2>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+            <a href="/patient/medical-records" class="px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition duration-300 flex items-center justify-center gap-2">
+              <i class="fas fa-eye"></i>Lihat Rekam Medis
+            </a>
+            <a href="/patient/appointments" class="px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition duration-300 flex items-center justify-center gap-2">
+              <i class="fas fa-calendar"></i>Appointments
+            </a>
+            <a href="/patient/prescriptions" class="px-4 py-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg transition duration-300 flex items-center justify-center gap-2">
+              <i class="fas fa-pills"></i>Resep Obat
+            </a>
+            <a href="/patient/lab-results/my-results" class="px-4 py-3 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold rounded-lg transition duration-300 flex items-center justify-center gap-2">
+              <i class="fas fa-flask"></i>Hasil Lab
+            </a>
+          </div>
+        </div>
+
+        <!-- Recent Medical Records Section -->
+        <div class="bg-gray-800 rounded-xl p-6 border border-gray-700 shadow-lg mb-8">
+          <h2 class="text-xl font-bold text-white mb-4"><i class="fas fa-history text-blue-400 mr-2"></i>Rekam Medis Anda</h2>
+          <div class="space-y-3">
+            <p class="text-gray-400 mb-4"><i class="fas fa-shield-alt text-green-400 mr-2"></i>Semua rekam medis Anda terenkripsi dan disimpan dengan aman di blockchain.</p>
+            <div class="flex gap-3">
+              <a href="/patient/medical-records" class="flex-1 px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition duration-300 text-center">
+                <i class="fas fa-arrow-right mr-2"></i>Lihat Semua Rekam Medis
+              </a>
+              <div class="flex-1 px-6 py-3 bg-gray-700 text-gray-300 rounded-lg text-center">
+                <i class="fas fa-database mr-2"></i><%= recordCount || 0 %> Rekam Medis Ditemukan
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional Resources -->
+        <div class="bg-gray-800 rounded-xl p-6 border border-gray-700">
+          <h2 class="text-xl font-bold text-white mb-4"><i class="fas fa-info-circle text-cyan-400 mr-2"></i>Sumber Daya Kesehatan</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-gray-700 rounded-lg p-4">
+              <h3 class="font-semibold text-white mb-2"><i class="fas fa-heart text-red-400 mr-2"></i>Kesehatan Anda</h3>
+              <p class="text-gray-400 text-sm mb-3">Pantau riwayat kesehatan, jadwal, dan metrik kesehatan Anda di satu tempat yang aman.</p>
+              <a href="/patient/health-analytics" class="text-cyan-400 hover:text-cyan-300 text-sm font-semibold">Lihat Analitik →</a>
+            </div>
+            <div class="bg-gray-700 rounded-lg p-4">
+              <h3 class="font-semibold text-white mb-2"><i class="fas fa-phone text-green-400 mr-2"></i>Kontak Darurat</h3>
+              <p class="text-gray-400 text-sm mb-3">Simpan informasi kontak darurat Anda untuk akses cepat saat dibutuhkan.</p>
+              <a href="/patient/emergency-contact" class="text-cyan-400 hover:text-cyan-300 text-sm font-semibold">Kelola Kontak →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

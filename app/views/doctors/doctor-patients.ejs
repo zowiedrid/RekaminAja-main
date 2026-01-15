@@ -1,0 +1,65 @@
+<!-- File: app/views/doctors/doctor-patients.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Patients - RekaminAja</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-900 text-gray-100">
+  <div class="flex min-h-screen">
+    <%- include('../partials/navbar-doctor.ejs') %>
+
+    <!-- Main Content -->
+    <main class="flex-1 ml-64 p-8">
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-8">
+        <div>
+          <h1 class="text-3xl font-bold text-white"><i class="fas fa-users mr-3 text-green-400"></i>My Patients</h1>
+          <p class="text-gray-400 mt-1">Patients you have treated</p>
+        </div>
+        <a href="/doctor/dashboard" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition">
+          <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+        </a>
+      </div>
+
+      <% if (patients && patients.length > 0) { %>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% patients.forEach(patient => { %>
+        <div class="bg-gray-800 rounded-lg shadow-lg p-6 border border-gray-700 hover:border-green-500 transition">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center">
+              <i class="fas fa-user text-white text-xl"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-white"><%= patient.name %></h3>
+              <p class="text-gray-400 text-sm">
+                <i class="fas fa-id-card mr-1"></i>
+                <%= patient.nikHash.substring(0, 15) %>...
+              </p>
+            </div>
+          </div>
+          <div class="text-gray-400 text-sm mb-4">
+            <p><i class="fas fa-calendar mr-2"></i>Registered: <%= new Date(patient.registeredAt * 1000).toLocaleDateString('id-ID') %></p>
+          </div>
+          <a href="/doctor/patients/<%= patient.nikHash %>" class="block w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg text-center transition">
+            <i class="fas fa-file-medical mr-2"></i>View Medical History
+          </a>
+        </div>
+        <% }); %>
+      </div>
+      <% } else { %>
+      <div class="bg-gray-800 rounded-lg shadow-lg p-12 text-center border border-gray-700">
+        <i class="fas fa-users text-6xl text-gray-600 mb-4"></i>
+        <p class="text-gray-400 text-lg mb-4">No patients yet. Start by adding a medical record.</p>
+        <a href="/doctor/medical/add" class="inline-block bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition">
+          <i class="fas fa-plus mr-2"></i>Add Medical Record
+        </a>
+      </div>
+      <% } %>
+    </main>
+  </div>
+</body>
+</html>

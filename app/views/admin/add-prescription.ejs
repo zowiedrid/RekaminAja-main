@@ -1,0 +1,52 @@
+<!-- app/views/admin/add-prescription.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tambah Resep - RekaminAja Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+  <%- include('../partials/navbar') %>
+  
+  <main class="max-w-2xl mx-auto px-4 py-8">
+    <h1 class="text-4xl font-bold mb-8">Tambah Resep Obat</h1>
+    
+    <div class="bg-white rounded-lg shadow p-8">
+      <form method="POST" action="/admin/prescriptions/add" class="space-y-6">
+        <div>
+          <label class="block text-gray-700 font-bold mb-2">Pasien</label>
+          <select name="patientId" required class="w-full border rounded px-3 py-2">
+            <option value="">-- Pilih Pasien --</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-bold mb-2">Nama Obat</label>
+          <input type="text" name="medicine" required class="w-full border rounded px-3 py-2" />
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-bold mb-2">Dosis</label>
+          <input type="text" name="dosage" placeholder="Contoh: 3x sehari" required class="w-full border rounded px-3 py-2" />
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-bold mb-2">Durasi</label>
+          <input type="text" name="duration" placeholder="Contoh: 5 hari" required class="w-full border rounded px-3 py-2" />
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-bold mb-2">Catatan</label>
+          <textarea name="notes" rows="4" class="w-full border rounded px-3 py-2"></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded">
+          Simpan Resep
+        </button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

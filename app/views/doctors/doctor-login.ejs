@@ -1,0 +1,75 @@
+<!-- File: app/views/doctors/doctor-login.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Login - RekaminAja</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-600 to-blue-800 min-h-screen flex items-center justify-center">
+  <div class="w-full max-w-md">
+    <div class="bg-white rounded-lg shadow-xl p-8">
+      <div class="text-center mb-8">
+        <h1 class="text-3xl font-bold text-blue-600">RekaminAja</h1>
+        <p class="text-gray-600 mt-2">Doctor Portal</p>
+      </div>
+
+      <% if (error) { %>
+      <div class="mb-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded">
+        <%= error %>
+      </div>
+      <% } %>
+
+      <form method="POST" action="/doctor/login" class="space-y-4">
+        <div>
+          <label class="block text-gray-700 font-bold mb-2">Doctor ID</label>
+          <input
+            type="text"
+            name="doctorId"
+            placeholder="e.g., DOC-01-001"
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+            required
+          />
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-bold mb-2">Password</label>
+          <input
+            type="password"
+            name="password"
+            placeholder="Enter password"
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition"
+        >
+          Login
+        </button>
+      </form>
+
+      <hr class="my-6" />
+
+      <div class="text-center space-y-2">
+        <a href="/" class="text-blue-600 hover:text-blue-800 font-semibold">← Back to Home</a>
+        <p class="text-gray-600 text-sm">
+          Are you a patient?
+          <a href="/patient/login" class="text-blue-600 hover:text-blue-800 font-semibold">Patient Login</a>
+        </p>
+      </div>
+
+      <div class="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+        <p class="text-sm text-gray-700">
+          <strong>Demo Credentials:</strong><br />
+          Doctor ID: DOC-01-001<br />
+          Password: password123
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

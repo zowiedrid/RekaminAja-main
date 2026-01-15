@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Analytics - RekaminAja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-900 text-gray-100 font-[Inter]">
+  <%- include("../partials/navbar-patient") %>
+  
+  <main class="ml-64 min-h-screen">
+    <div class="p-8 max-w-6xl mx-auto">
+      <div class="mb-8">
+        <h1 class="text-4xl font-bold text-white mb-2"><i class="fas fa-chart-line text-indigo-400 mr-3"></i>Health Analytics</h1>
+        <p class="text-gray-400">Ringkasan dan statistik kesehatan Anda</p>
+      </div>
+
+      <!-- Summary Stats Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        <div class="bg-gradient-to-br from-emerald-900 to-emerald-800 border border-emerald-700 rounded-xl p-6">
+          <div class="flex items-center justify-between mb-3">
+            <i class="fas fa-file-medical text-emerald-400 text-xl"></i>
+            <span class="text-xs bg-emerald-600 text-white px-2 py-1 rounded-full">Records</span>
+          </div>
+          <p class="text-3xl font-bold text-white"><%= analytics.totalRecords %></p>
+          <p class="text-emerald-300 text-sm mt-1">Rekam Medis</p>
+        </div>
+        
+        <div class="bg-gradient-to-br from-blue-900 to-blue-800 border border-blue-700 rounded-xl p-6">
+          <div class="flex items-center justify-between mb-3">
+            <i class="fas fa-calendar-alt text-blue-400 text-xl"></i>
+            <span class="text-xs bg-blue-600 text-white px-2 py-1 rounded-full">Appointments</span>
+          </div>
+          <p class="text-3xl font-bold text-white"><%= analytics.totalAppointments %></p>
+          <p class="text-blue-300 text-sm mt-1">Total Appointments</p>
+        </div>
+        
+        <div class="bg-gradient-to-br from-purple-900 to-purple-800 border border-purple-700 rounded-xl p-6">
+          <div class="flex items-center justify-between mb-3">
+            <i class="fas fa-prescription-bottle-alt text-purple-400 text-xl"></i>
+            <span class="text-xs bg-purple-600 text-white px-2 py-1 rounded-full">Prescriptions</span>
+          </div>
+          <p class="text-3xl font-bold text-white"><%= analytics.totalPrescriptions %></p>
+          <p class="text-purple-300 text-sm mt-1">Resep Obat</p>
+        </div>
+        
+        <div class="bg-gradient-to-br from-cyan-900 to-cyan-800 border border-cyan-700 rounded-xl p-6">
+          <div class="flex items-center justify-between mb-3">
+            <i class="fas fa-flask text-cyan-400 text-xl"></i>
+            <span class="text-xs bg-cyan-600 text-white px-2 py-1 rounded-full">Lab</span>
+          </div>
+          <p class="text-3xl font-bold text-white"><%= analytics.totalLabResults %></p>
+          <p class="text-cyan-300 text-sm mt-1">Hasil Lab</p>
+        </div>
+      </div>
+
+      <!-- Last Checkup -->
+      <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 mb-8">
+        <h2 class="text-xl font-bold text-white mb-4"><i class="fas fa-calendar-check text-green-400 mr-2"></i>Aktivitas Terakhir</h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-gray-700 rounded-lg p-4">
+            <p class="text-gray-400 text-sm mb-1">Pemeriksaan Terakhir</p>
+            <p class="text-white font-semibold"><%= analytics.lastCheckup.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) %></p>
+          </div>
+          <div class="bg-gray-700 rounded-lg p-4">
+            <p class="text-gray-400 text-sm mb-1">Status Kesehatan</p>
+            <p class="text-green-400 font-semibold"><i class="fas fa-check-circle mr-2"></i>Data Tercatat</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <!-- Recent Appointments -->
+        <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
+          <h2 class="text-xl font-bold text-white mb-4"><i class="fas fa-calendar text-blue-400 mr-2"></i>Appointments Terbaru</h2>
+          <% if (appointments && appointments.length > 0) { %>
+            <div class="space-y-3">
+              <% appointments.slice(0, 3).forEach(apt => { %>
+              <div class="bg-gray-700 rounded-lg p-3 flex justify-between items-center">
+                <div>
+                  <p class="text-white font-semibold"><%= apt.doctorName %></p>
+                  <p class="text-gray-400 text-sm"><%= new Date(apt.date).toLocaleDateString('id-ID') %> - <%= apt.time %></p>
+                </div>
+                <span class="px-2 py-1 text-xs rounded-full <%= apt.status === 'scheduled' ? 'bg-green-500/20 text-green-300' : 'bg-yellow-500/20 text-yellow-300' %>">
+                  <%= apt.status %>
+                </span>
+              </div>
+              <% }); %>
+            </div>
+          <% } else { %>
+            <p class="text-gray-400">Belum ada appointments</p>
+          <% } %>
+        </div>
+
+        <!-- Recent Prescriptions -->
+        <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
+          <h2 class="text-xl font-bold text-white mb-4"><i class="fas fa-pills text-purple-400 mr-2"></i>Resep Terbaru</h2>
+          <% if (prescriptions && prescriptions.length > 0) { %>
+            <div class="space-y-3">
+              <% prescriptions.slice(0, 3).forEach(rx => { %>
+              <div class="bg-gray-700 rounded-lg p-3 flex justify-between items-center">
+                <div>
+                  <p class="text-white font-semibold"><%= rx.medicine %></p>
+                  <p class="text-gray-400 text-sm"><%= rx.dosage %> - <%= rx.duration %></p>
+                </div>
+                <span class="px-2 py-1 text-xs rounded-full bg-green-500/20 text-green-300">
+                  <%= rx.status %>
+                </span>
+              </div>
+              <% }); %>
+            </div>
+          <% } else { %>
+            <p class="text-gray-400">Belum ada resep obat</p>
+          <% } %>
+        </div>
+      </div>
+
+      <!-- Recent Lab Results -->
+      <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 mb-8">
+        <h2 class="text-xl font-bold text-white mb-4"><i class="fas fa-flask text-cyan-400 mr-2"></i>Hasil Lab Terbaru</h2>
+        <% if (labResults && labResults.length > 0) { %>
+          <div class="grid md:grid-cols-2 gap-4">
+            <% labResults.slice(0, 4).forEach(lab => { %>
+            <div class="bg-gray-700 rounded-lg p-4">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="text-white font-semibold"><%= lab.testName %></h3>
+                <span class="px-2 py-1 text-xs rounded-full bg-cyan-500/20 text-cyan-300"><%= lab.status %></span>
+              </div>
+              <p class="text-gray-400 text-sm"><i class="fas fa-calendar mr-1"></i> <%= new Date(lab.testDate || lab.createdAt).toLocaleDateString('id-ID') %></p>
+              <p class="text-gray-400 text-sm"><i class="fas fa-building mr-1"></i> <%= lab.labName %></p>
+            </div>
+            <% }); %>
+          </div>
+        <% } else { %>
+          <p class="text-gray-400">Belum ada hasil lab</p>
+        <% } %>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
+        <h2 class="text-xl font-bold text-white mb-4"><i class="fas fa-bolt text-yellow-400 mr-2"></i>Aksi Cepat</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <a href="/patient/medical-records" class="px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition flex items-center justify-center gap-2">
+            <i class="fas fa-file-medical"></i>Rekam Medis
+          </a>
+          <a href="/patient/appointments" class="px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition flex items-center justify-center gap-2">
+            <i class="fas fa-calendar"></i>Appointments
+          </a>
+          <a href="/patient/prescriptions" class="px-4 py-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg transition flex items-center justify-center gap-2">
+            <i class="fas fa-pills"></i>Resep Obat
+          </a>
+          <a href="/patient/lab-results/my-results" class="px-4 py-3 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold rounded-lg transition flex items-center justify-center gap-2">
+            <i class="fas fa-flask"></i>Hasil Lab
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

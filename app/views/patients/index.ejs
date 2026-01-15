@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Pasien – RekaminAja</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-slate-950 text-slate-200 font-sans antialiased">
+    <%- include("../partials/navbar") %>
+
+    <main class="pl-64 min-h-screen">
+      <div class="p-8 max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+          <div>
+            <h1 class="text-2xl font-bold text-white tracking-tight">
+              <i class="fas fa-users text-green-500 mr-2"></i>Data Pasien
+            </h1>
+            <p class="text-slate-400 text-sm mt-1">
+              Kelola data identitas pasien di Smart Contract.
+            </p>
+          </div>
+
+          <a href="/admin/patients/add" class="inline-flex items-center justify-center px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium rounded-lg transition-colors shadow-lg shadow-blue-500/20 gap-2">
+            <i class="fas fa-plus"></i>
+            Tambah Pasien
+          </a>
+        </div>
+
+        <!-- Stats Card -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-slate-400 text-sm">Total Pasien</p>
+                <p class="text-2xl font-bold text-white mt-1"><%= patients.length %></p>
+              </div>
+              <div class="w-12 h-12 rounded-lg bg-green-500/20 flex items-center justify-center">
+                <i class="fas fa-users text-green-500 text-xl"></i>
+              </div>
+            </div>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-slate-400 text-sm">Status Blockchain</p>
+                <p class="text-lg font-semibold text-green-400 mt-1 flex items-center gap-2">
+                  <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                  Connected
+                </p>
+              </div>
+              <div class="w-12 h-12 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                <i class="fas fa-link text-blue-500 text-xl"></i>
+              </div>
+            </div>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-slate-400 text-sm">Data Terenkripsi</p>
+                <p class="text-lg font-semibold text-purple-400 mt-1 flex items-center gap-2">
+                  <i class="fas fa-shield-alt text-sm"></i>
+                  SHA-256 Hash
+                </p>
+              </div>
+              <div class="w-12 h-12 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                <i class="fas fa-lock text-purple-500 text-xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl shadow-xl overflow-hidden">
+          <% if (patients.length > 0) { %>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-950/50 border-b border-slate-800 text-xs uppercase text-slate-400 font-semibold tracking-wider">
+                  <th class="px-6 py-4 w-16 text-center">No</th>
+                  <th class="px-6 py-4">Nama Lengkap</th>
+                  <th class="px-6 py-4">NIK Hash</th>
+                  <th class="px-6 py-4 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70">
+                <% patients.forEach((p, i) => { %>
+                <tr class="hover:bg-slate-800/50 transition-colors group">
+                  <td class="px-6 py-4 text-center text-slate-500 font-mono"><%= i + 1 %></td>
+                  <td class="px-6 py-4">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center">
+                        <i class="fas fa-user text-slate-500"></i>
+                      </div>
+                      <span class="font-medium text-white"><%= p.name %></span>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4">
+                    <span class="font-mono text-xs text-blue-400 bg-blue-400/10 px-2 py-1 rounded border border-blue-400/20 truncate max-w-[200px] block">
+                      <%= p.nikHash.substring(0, 20) %>...
+                    </span>
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <div class="flex items-center justify-end gap-2">
+                      <a href="/admin/patients/<%= p.nikHash %>" class="p-2 text-slate-400 hover:text-blue-400 hover:bg-blue-400/10 rounded-lg transition-colors" title="Lihat Detail">
+                        <i class="fas fa-eye"></i>
+                      </a>
+                      <a href="/admin/patients/<%= p.nikHash %>/edit" class="p-2 text-slate-400 hover:text-yellow-400 hover:bg-yellow-400/10 rounded-lg transition-colors" title="Edit">
+                        <i class="fas fa-edit"></i>
+                      </a>
+                      <form id="delete-form-<%= p.nikHash %>" method="POST" action="/admin/patients/<%= p.nikHash %>/delete" class="inline">
+                        <button type="button" onclick="confirmDelete('<%= p.nikHash %>', '<%= p.name %>')" class="p-2 text-slate-400 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors" title="Hapus">
+                          <i class="fas fa-trash"></i>
+                        </button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+                <% }); %>
+              </tbody>
+            </table>
+          </div>
+          <% } else { %>
+          <!-- Empty State -->
+          <div class="p-12 text-center">
+            <div class="w-20 h-20 rounded-full bg-slate-800 flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-user-plus text-slate-600 text-3xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-2">Belum Ada Data Pasien</h3>
+            <p class="text-slate-400 mb-6">Mulai dengan menambahkan pasien pertama ke sistem blockchain.</p>
+            <a href="/admin/patients/add" class="inline-flex items-center px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium rounded-lg transition-colors gap-2">
+              <i class="fas fa-plus"></i>
+              Tambah Pasien Baru
+            </a>
+          </div>
+          <% } %>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      function confirmDelete(hash, name) {
+        Swal.fire({
+          title: "Hapus Data Pasien?",
+          text: `Yakin ingin menghapus data "${name}"? Tindakan ini tidak dapat dibatalkan.`,
+          icon: "warning",
+          background: "#0f172a",
+          color: "#e2e8f0",
+          showCancelButton: true,
+          confirmButtonColor: "#ef4444",
+          cancelButtonColor: "#334155",
+          confirmButtonText: "Ya, Hapus!",
+          cancelButtonText: "Batal",
+          reverseButtons: true,
+          customClass: {
+            popup: "border border-slate-700 rounded-xl",
+          },
+        }).then((result) => {
+          if (result.isConfirmed) {
+            document.getElementById(`delete-form-${hash}`).submit();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

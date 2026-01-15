@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoring Prescriptions - RekaminAja</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased">
+  <%- include('../partials/navbar') %>
+  
+  <main class="pl-64 min-h-screen">
+    <div class="p-8 max-w-7xl mx-auto">
+      <!-- Header -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <div>
+          <h1 class="text-2xl font-bold text-white tracking-tight">
+            <i class="fas fa-prescription text-purple-500 mr-2"></i>Monitoring Prescriptions
+          </h1>
+          <p class="text-slate-400 text-sm mt-1">Pantau semua resep obat yang diberikan dokter</p>
+        </div>
+        <a href="/admin/dashboard" class="inline-flex items-center text-sm text-slate-400 hover:text-white transition-colors">
+          <i class="fas fa-arrow-left mr-2"></i>Kembali ke Dashboard
+        </a>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+              <i class="fas fa-prescription text-purple-500"></i>
+            </div>
+            <span class="text-xs text-slate-500 font-mono">TOTAL</span>
+          </div>
+          <div class="text-3xl font-bold text-white"><%= prescriptions.length %></div>
+          <p class="text-slate-500 text-xs mt-1">Total prescriptions</p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center">
+              <i class="fas fa-check-circle text-green-500"></i>
+            </div>
+            <span class="text-xs text-slate-500 font-mono">ACTIVE</span>
+          </div>
+          <div class="text-3xl font-bold text-white"><%= prescriptions.filter(p => p.status === 'active').length %></div>
+          <p class="text-slate-500 text-xs mt-1">Resep aktif</p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-slate-600/20 flex items-center justify-center">
+              <i class="fas fa-clock text-slate-400"></i>
+            </div>
+            <span class="text-xs text-slate-500 font-mono">EXPIRED</span>
+          </div>
+          <div class="text-3xl font-bold text-white"><%= prescriptions.filter(p => p.status === 'expired').length %></div>
+          <p class="text-slate-500 text-xs mt-1">Resep kadaluarsa</p>
+        </div>
+      </div>
+
+      <!-- Prescriptions Table -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl shadow-xl overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-800">
+          <h2 class="text-lg font-semibold text-white">
+            <i class="fas fa-list text-purple-500 mr-2"></i>Daftar Prescriptions
+          </h2>
+        </div>
+        <div class="overflow-x-auto">
+          <% if (prescriptions.length > 0) { %>
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-950/50 border-b border-slate-800 text-xs uppercase text-slate-400 font-semibold tracking-wider">
+                <th class="px-6 py-4">ID</th>
+                <th class="px-6 py-4">Pasien</th>
+                <th class="px-6 py-4">Dokter</th>
+                <th class="px-6 py-4">Obat</th>
+                <th class="px-6 py-4">Dosis</th>
+                <th class="px-6 py-4">Tanggal</th>
+                <th class="px-6 py-4">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/70">
+              <% prescriptions.forEach((presc, index) => { %>
+              <tr class="hover:bg-slate-800/50 transition-colors">
+                <td class="px-6 py-4 text-slate-500 font-mono text-sm"><%= presc.id || (index + 1) %></td>
+                <td class="px-6 py-4">
+                  <div class="font-medium text-white"><%= presc.patientName || 'N/A' %></div>
+                  <div class="text-xs text-slate-500"><%= presc.patientId || '' %></div>
+                </td>
+                <td class="px-6 py-4">
+                  <div class="font-medium text-white"><%= presc.doctorName || 'N/A' %></div>
+                  <div class="text-xs text-slate-500"><%= presc.doctorId || '' %></div>
+                </td>
+                <td class="px-6 py-4">
+                  <% if (presc.medications && Array.isArray(presc.medications)) { %>
+                    <% presc.medications.forEach(med => { %>
+                      <span class="inline-block px-2 py-1 text-xs font-medium rounded bg-purple-500/20 text-purple-400 mr-1 mb-1"><%= med %></span>
+                    <% }); %>
+                  <% } else { %>
+                    <span class="text-slate-400"><%= presc.medication || presc.medications || '-' %></span>
+                  <% } %>
+                </td>
+                <td class="px-6 py-4 text-sm text-slate-300"><%= presc.dosage || '-' %></td>
+                <td class="px-6 py-4 text-sm text-slate-300"><%= presc.date || presc.createdAt || 'N/A' %></td>
+                <td class="px-6 py-4">
+                  <% if (presc.status === 'active') { %>
+                  <span class="px-2 py-1 text-xs font-medium rounded-full bg-green-500/20 text-green-400">Active</span>
+                  <% } else if (presc.status === 'expired') { %>
+                  <span class="px-2 py-1 text-xs font-medium rounded-full bg-slate-600/20 text-slate-400">Expired</span>
+                  <% } else { %>
+                  <span class="px-2 py-1 text-xs font-medium rounded-full bg-blue-500/20 text-blue-400"><%= presc.status || 'Pending' %></span>
+                  <% } %>
+                </td>
+              </tr>
+              <% }); %>
+            </tbody>
+          </table>
+          <% } else { %>
+          <div class="p-12 text-center">
+            <i class="fas fa-prescription-bottle text-slate-700 text-5xl mb-4"></i>
+            <p class="text-slate-400 text-lg">Belum ada data prescription</p>
+            <p class="text-slate-600 text-sm mt-2">Prescription akan muncul setelah dokter memberikan resep obat</p>
+          </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

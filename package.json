@@ -1,0 +1,12 @@
+{
+  "devDependencies": {
+    "ganache": "^7.9.2",
+    "truffle": "^5.11.5"
+  },
+  "dependencies": {
+    "chart.js": "^4.5.1",
+    "multer": "^2.0.2",
+    "socket.io": "^4.8.3",
+    "uuid": "^13.0.0"
+  }
+}

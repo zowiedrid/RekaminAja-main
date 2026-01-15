@@ -1,0 +1,93 @@
+<!-- File: app/views/doctors/doctor-add-record.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Medical Record - RekaminAja</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-900 text-gray-100">
+  <div class="flex min-h-screen">
+    <%- include('../partials/navbar-doctor.ejs') %>
+
+    <!-- Main Content -->
+    <main class="flex-1 ml-64 p-8">
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-8">
+        <div>
+          <h1 class="text-3xl font-bold text-white"><i class="fas fa-file-medical-alt mr-3 text-green-400"></i>Add Medical Record</h1>
+          <p class="text-gray-400 mt-1">Create a new medical record for a patient</p>
+        </div>
+        <a href="/doctor/dashboard" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition">
+          <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+        </a>
+      </div>
+
+      <% if (typeof error !== 'undefined' && error) { %>
+      <div class="mb-6 p-4 bg-red-900 border border-red-600 text-red-300 rounded-lg">
+        <i class="fas fa-exclamation-circle mr-2"></i><%= error %>
+      </div>
+      <% } %>
+
+      <% if (typeof success !== 'undefined' && success) { %>
+      <div class="mb-6 p-4 bg-green-900 border border-green-600 text-green-300 rounded-lg">
+        <i class="fas fa-check-circle mr-2"></i><%= success %>
+      </div>
+      <% } %>
+
+      <!-- Form -->
+      <div class="bg-gray-800 rounded-lg shadow-lg p-8 border border-gray-700 max-w-4xl">
+        <form action="/doctor/medical/add" method="POST">
+          <!-- Patient Selection -->
+          <div class="mb-6">
+            <label class="block text-gray-300 font-bold mb-2"><i class="fas fa-user mr-2"></i>Select Patient</label>
+            <select name="patientHash" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white">
+              <option value="">-- Select a patient --</option>
+              <% if (typeof patients !== 'undefined' && patients) { %>
+                <% patients.forEach(p => { %>
+                <option value="<%= p.nikHash %>" <%= (typeof selectedPatient !== 'undefined' && selectedPatient === p.nikHash) ? 'selected' : '' %>>
+                  <%= p.name %> (<%= p.nikHash.substring(0, 15) %>...)
+                </option>
+                <% }); %>
+              <% } %>
+            </select>
+          </div>
+
+          <!-- Diagnosis -->
+          <div class="mb-6">
+            <label class="block text-gray-300 font-bold mb-2"><i class="fas fa-stethoscope mr-2 text-red-400"></i>Diagnosis</label>
+            <textarea name="diagnosis" rows="3" required placeholder="Enter diagnosis..." 
+              class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-gray-400"></textarea>
+          </div>
+
+          <!-- Prescription -->
+          <div class="mb-6">
+            <label class="block text-gray-300 font-bold mb-2"><i class="fas fa-pills mr-2 text-green-400"></i>Prescription / Treatment</label>
+            <textarea name="prescription" rows="3" required placeholder="Enter prescription/treatment..." 
+              class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-gray-400"></textarea>
+          </div>
+
+          <!-- Notes -->
+          <div class="mb-8">
+            <label class="block text-gray-300 font-bold mb-2"><i class="fas fa-notes-medical mr-2 text-blue-400"></i>Clinical Notes (Optional)</label>
+            <textarea name="notes" rows="3" placeholder="Additional notes..." 
+              class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-gray-400"></textarea>
+          </div>
+
+          <!-- Submit -->
+          <div class="flex gap-4">
+            <button type="submit" class="flex-1 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-bold py-3 px-6 rounded-lg transition">
+              <i class="fas fa-save mr-2"></i>Save Medical Record
+            </button>
+            <a href="/doctor/dashboard" class="bg-gray-600 hover:bg-gray-500 text-white font-bold py-3 px-6 rounded-lg transition text-center">
+              Cancel
+            </a>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

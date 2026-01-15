@@ -1,0 +1,28 @@
+# Node modules
+node_modules/
+app/node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment variables (contains secrets)
+.env
+app/.env
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Temporary files
+tmp/
+*.tmp
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+Thumbs.db

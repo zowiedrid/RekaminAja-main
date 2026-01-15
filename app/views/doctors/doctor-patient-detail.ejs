@@ -1,0 +1,121 @@
+<!-- File: app/views/doctors/doctor-patient-detail.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Details - RekaminAja</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-900 text-gray-100">
+  <div class="flex min-h-screen">
+    <%- include('../partials/navbar-doctor.ejs') %>
+
+    <!-- Main Content -->
+    <main class="flex-1 ml-64 p-8">
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-8">
+        <div>
+          <h1 class="text-3xl font-bold text-white"><i class="fas fa-user mr-3 text-blue-400"></i><%= patient.name %></h1>
+          <p class="text-gray-400 mt-1">Patient Medical History</p>
+        </div>
+        <a href="/doctor/patients" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition">
+          <i class="fas fa-arrow-left mr-2"></i>Back to Patients
+        </a>
+      </div>
+
+      <!-- Patient Info Card -->
+      <div class="bg-gray-800 rounded-lg shadow-lg p-6 mb-8 border border-gray-700">
+        <h2 class="text-xl font-bold text-white mb-4"><i class="fas fa-info-circle mr-2 text-blue-400"></i>Patient Information</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-gray-700 rounded-lg p-4">
+            <p class="text-gray-400 text-sm">Full Name</p>
+            <p class="text-lg font-bold text-white"><%= patient.name %></p>
+          </div>
+          <div class="bg-gray-700 rounded-lg p-4">
+            <p class="text-gray-400 text-sm">NIK Hash</p>
+            <p class="text-sm font-mono text-blue-400"><%= nikHash.substring(0, 20) %>...</p>
+          </div>
+          <div class="bg-gray-700 rounded-lg p-4">
+            <p class="text-gray-400 text-sm">Registered</p>
+            <p class="text-lg font-bold text-white"><%= new Date(patient.registeredAt * 1000).toLocaleDateString('id-ID') %></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Medical Records -->
+      <div class="bg-gray-800 rounded-lg shadow-lg p-6 border border-gray-700">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-xl font-bold text-white"><i class="fas fa-file-medical mr-2 text-green-400"></i>Medical History (<%= records.length %> records)</h2>
+          <a href="/doctor/medical/add?patient=<%= nikHash %>" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition">
+            <i class="fas fa-plus mr-2"></i>Add Record
+          </a>
+        </div>
+
+        <% if (records && records.length > 0) { %>
+        <div class="space-y-4">
+          <% records.forEach((record, index) => { %>
+          <div class="bg-gray-700 rounded-lg overflow-hidden border border-gray-600">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-blue-600 to-blue-700 p-4 text-white">
+              <div class="flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                  <div class="bg-white/20 rounded-full p-2">
+                    <i class="fas fa-file-medical"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-bold">Record #<%= records.length - index %></h3>
+                    <p class="text-blue-100 text-sm">
+                      <%= new Date(record.timestamp * 1000).toLocaleDateString('id-ID', {
+                        weekday: 'long',
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                      }) %>
+                    </p>
+                  </div>
+                </div>
+                <span class="bg-green-500 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                  <i class="fas fa-check-circle mr-1"></i>Verified
+                </span>
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6">
+              <div class="grid gap-4">
+                <!-- Diagnosis -->
+                <div class="border-l-4 border-red-500 pl-4 py-2 bg-red-900/30 rounded-r">
+                  <p class="text-xs text-red-400 font-semibold uppercase mb-1">Diagnosis</p>
+                  <p class="text-white font-medium"><%= record.parsedData.diagnosis || 'N/A' %></p>
+                </div>
+
+                <!-- Prescription -->
+                <div class="border-l-4 border-green-500 pl-4 py-2 bg-green-900/30 rounded-r">
+                  <p class="text-xs text-green-400 font-semibold uppercase mb-1">Prescription</p>
+                  <p class="text-white font-medium"><%= record.parsedData.prescription || 'N/A' %></p>
+                </div>
+
+                <!-- Notes -->
+                <div class="border-l-4 border-blue-500 pl-4 py-2 bg-blue-900/30 rounded-r">
+                  <p class="text-xs text-blue-400 font-semibold uppercase mb-1">Clinical Notes</p>
+                  <p class="text-gray-300"><%= record.parsedData.notes || 'N/A' %></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <% }); %>
+        </div>
+        <% } else { %>
+        <div class="text-center py-12 bg-gray-700 rounded-lg">
+          <i class="fas fa-file-medical text-6xl text-gray-500 mb-4"></i>
+          <p class="text-gray-400 font-medium">No medical records yet</p>
+          <p class="text-gray-500 text-sm">Start by adding a new record</p>
+        </div>
+        <% } %>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

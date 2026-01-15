@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buat Appointment - RekaminAja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-900 text-gray-100 font-[Inter]">
+  <%- include("../partials/navbar-patient") %>
+  
+  <main class="ml-64 min-h-screen">
+    <div class="p-8 max-w-2xl mx-auto">
+      <div class="mb-8">
+        <h1 class="text-4xl font-bold text-white mb-2"><i class="fas fa-calendar-plus text-blue-400 mr-3"></i>Buat Appointment</h1>
+        <p class="text-gray-400">Jadwalkan konsultasi dengan dokter</p>
+      </div>
+      
+      <div class="bg-gray-800 border border-gray-700 rounded-xl p-8">
+        <form method="POST" action="/patient/appointments/book" class="space-y-6">
+          <!-- Doctor Selection -->
+          <div>
+            <label class="block text-sm font-semibold text-gray-300 mb-3">
+              <i class="fas fa-user-md text-blue-400 mr-2"></i>Pilih Dokter
+            </label>
+            <select name="doctorId" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+              <option value="">-- Pilih Dokter --</option>
+              <% if (doctors && doctors.length > 0) { %>
+                <% doctors.forEach(doctor => { %>
+                <option value="<%= doctor.id %>"><%= doctor.name %> - <%= doctor.specialization %></option>
+                <% }); %>
+              <% } %>
+            </select>
+          </div>
+
+          <!-- Date -->
+          <div>
+            <label class="block text-sm font-semibold text-gray-300 mb-3">
+              <i class="fas fa-calendar text-green-400 mr-2"></i>Tanggal Appointment
+            </label>
+            <input type="date" name="date" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-green-500 focus:border-transparent" />
+          </div>
+
+          <!-- Time -->
+          <div>
+            <label class="block text-sm font-semibold text-gray-300 mb-3">
+              <i class="fas fa-clock text-purple-400 mr-2"></i>Jam Appointment
+            </label>
+            <input type="time" name="time" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-purple-500 focus:border-transparent" />
+          </div>
+
+          <!-- Type of Appointment -->
+          <div>
+            <label class="block text-sm font-semibold text-gray-300 mb-3">
+              <i class="fas fa-stethoscope text-red-400 mr-2"></i>Tipe Appointment
+            </label>
+            <select name="type" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent">
+              <option value="">Pilih tipe...</option>
+              <option value="Check-up">Check-up</option>
+              <option value="Follow-up">Follow-up</option>
+              <option value="Consultation">Konsultasi</option>
+              <option value="Emergency">Emergency</option>
+              <option value="Procedure">Prosedur Medis</option>
+            </select>
+          </div>
+
+          <!-- Notes -->
+          <div>
+            <label class="block text-sm font-semibold text-gray-300 mb-3">
+              <i class="fas fa-sticky-note text-yellow-400 mr-2"></i>Keluhan / Catatan
+            </label>
+            <textarea name="notes" rows="4" placeholder="Jelaskan keluhan atau catatan untuk dokter..." class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-2 focus:ring-yellow-500 focus:border-transparent resize-none"></textarea>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex gap-3 pt-4">
+            <button type="submit" class="flex-1 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition flex items-center justify-center gap-2">
+              <i class="fas fa-check-circle"></i>Buat Appointment
+            </button>
+            <a href="/patient/appointments" class="flex-1 px-6 py-3 bg-gray-700 hover:bg-gray-600 text-white font-bold rounded-lg transition flex items-center justify-center gap-2">
+              <i class="fas fa-times-circle"></i>Batal
+            </a>
+          </div>
+        </form>
+      </div>
+
+      <!-- Info Box -->
+      <div class="mt-6 bg-blue-900 border border-blue-700 rounded-lg p-4 flex items-start gap-3">
+        <i class="fas fa-info-circle text-blue-400 mt-1"></i>
+        <div>
+          <h3 class="font-semibold text-blue-300 mb-1">Informasi</h3>
+          <p class="text-blue-200 text-sm">Setelah membuat appointment, dokter akan mengkonfirmasi jadwal Anda. Harap datang 15 menit sebelum waktu appointment.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

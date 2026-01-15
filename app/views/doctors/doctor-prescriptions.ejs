@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Prescriptions - Doctor Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-900 text-gray-100">
+    <div class="flex min-h-screen">
+        <%- include('../partials/navbar-doctor.ejs') %>
+        
+        <!-- Main Content -->
+        <main class="flex-1 ml-64 p-8">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-white mb-2">
+                    <i class="fas fa-prescription-bottle-alt text-emerald-400 mr-3"></i>My Prescriptions
+                </h1>
+                <p class="text-gray-400">Manage all prescribed medications to patients</p>
+            </div>
+            <a href="/doctor/prescriptions/create" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition duration-300 flex items-center gap-2">
+                <i class="fas fa-plus-circle"></i>New Prescription
+            </a>
+        </div>
+
+        <!-- Prescriptions Grid -->
+        <div class="grid gap-6 mb-8">
+            <% if (typeof prescriptions !== 'undefined' && prescriptions.length > 0) { %>
+                <% prescriptions.forEach((prescription, index) => { %>
+                    <div class="bg-gradient-to-r from-gray-800 to-gray-700 rounded-lg shadow-lg p-6 border border-gray-600 hover:border-emerald-500 transition">
+                        <!-- Prescription Header -->
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-1">
+                                    <i class="fas fa-user text-blue-400 mr-2"></i><%= prescription.patientName || 'Patient' %>
+                                </h3>
+                                <p class="text-gray-400 text-sm">
+                                    <i class="fas fa-id-card mr-2"></i>ID: <%= prescription.id || 'N/A' %>
+                                </p>
+                            </div>
+                            <% 
+                                let statusColor = 'bg-emerald-600';
+                                let statusIcon = 'fas fa-pills';
+                                let statusText = prescription.status || 'active';
+                                if (statusText === 'completed') {
+                                    statusColor = 'bg-green-600';
+                                    statusIcon = 'fas fa-check-circle';
+                                } else if (statusText === 'expired') {
+                                    statusColor = 'bg-red-600';
+                                    statusIcon = 'fas fa-times-circle';
+                                } else if (statusText === 'active') {
+                                    statusColor = 'bg-emerald-600';
+                                    statusIcon = 'fas fa-pills';
+                                }
+                            %>
+                            <span class="px-3 py-1 <%= statusColor %> text-white rounded-full text-sm font-semibold">
+                                <i class="<%= statusIcon %> mr-1"></i><%= statusText.charAt(0).toUpperCase() + statusText.slice(1) %>
+                            </span>
+                        </div>
+
+                        <!-- Medicine Details -->
+                        <div class="bg-gray-900 rounded-lg p-4 mb-4">
+                            <h4 class="text-lg font-bold text-emerald-300 mb-2">
+                                <i class="fas fa-prescription-bottle mr-2"></i><%= prescription.medicine %>
+                            </h4>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                <div>
+                                    <p class="text-gray-400 text-sm mb-1"><i class="fas fa-weight"></i> Dosage</p>
+                                    <p class="text-white font-semibold"><%= prescription.dosage %></p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400 text-sm mb-1"><i class="fas fa-clock"></i> Frequency</p>
+                                    <p class="text-white font-semibold"><%= prescription.frequency %></p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400 text-sm mb-1"><i class="fas fa-calendar-days"></i> Duration</p>
+                                    <p class="text-white font-semibold"><%= prescription.duration %></p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400 text-sm mb-1"><i class="fas fa-syringe"></i> Route</p>
+                                    <p class="text-white font-semibold"><%= prescription.route %></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Instructions -->
+                        <% if (prescription.instructions) { %>
+                            <div class="bg-blue-900 border-l-4 border-blue-500 rounded-lg p-3 mb-3">
+                                <p class="text-blue-300 text-sm font-semibold mb-1"><i class="fas fa-file-alt"></i> Instructions</p>
+                                <p class="text-blue-100 text-sm"><%= prescription.instructions %></p>
+                            </div>
+                        <% } %>
+
+                        <!-- Warnings -->
+                        <% if (prescription.warnings) { %>
+                            <div class="bg-red-900 border-l-4 border-red-500 rounded-lg p-3 mb-3">
+                                <p class="text-red-300 text-sm font-semibold mb-1"><i class="fas fa-exclamation-triangle"></i> Warnings</p>
+                                <p class="text-red-100 text-sm"><%= prescription.warnings %></p>
+                            </div>
+                        <% } %>
+
+                        <!-- Update Status Form -->
+                        <form method="POST" action="/doctor/prescriptions/update-status" class="mb-4">
+                            <input type="hidden" name="patientNikHash" value="<%= prescription.patientNikHash %>">
+                            <input type="hidden" name="doctorIdHash" value="<%= prescription.doctorIdHash %>">
+                            <input type="hidden" name="prescriptionId" value="<%= prescription.id %>">
+                            <div class="flex gap-2 items-center">
+                                <label class="text-gray-300 text-sm font-semibold">Update Status:</label>
+                                <select name="status" class="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:ring-2 focus:ring-emerald-500">
+                                    <option value="0" <%= prescription.status === 'active' ? 'selected' : '' %>>Active</option>
+                                    <option value="1" <%= prescription.status === 'completed' ? 'selected' : '' %>>Completed</option>
+                                    <option value="2" <%= prescription.status === 'expired' ? 'selected' : '' %>>Expired</option>
+                                </select>
+                                <button type="submit" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition duration-300 flex items-center gap-2">
+                                    <i class="fas fa-save"></i>Save
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                <% }); %>
+            <% } else { %>
+                <!-- Empty State -->
+                <div class="bg-gray-800 rounded-lg shadow-lg p-12 border border-gray-700 text-center">
+                    <i class="fas fa-prescription-bottle-alt text-gray-500 text-5xl mb-4 block"></i>
+                    <h3 class="text-xl font-bold text-gray-300 mb-2">No Prescriptions Yet</h3>
+                    <p class="text-gray-400 mb-6">You haven't created any prescriptions. Start by creating a new prescription.</p>
+                    <a href="/doctor/prescriptions/create" class="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition duration-300">
+                        <i class="fas fa-plus-circle"></i>Create First Prescription
+                    </a>
+                </div>
+            <% } %>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="grid grid-cols-3 gap-4 mt-8">
+            <div class="bg-gradient-to-br from-emerald-900 to-emerald-800 rounded-lg p-6 border border-emerald-700">
+                <div class="text-emerald-300 text-sm font-semibold mb-2"><i class="fas fa-prescription-bottle"></i> Total Prescriptions</div>
+                <div class="text-white text-3xl font-bold"><%= typeof prescriptions !== 'undefined' ? prescriptions.length : 0 %></div>
+            </div>
+            <div class="bg-gradient-to-br from-yellow-900 to-yellow-800 rounded-lg p-6 border border-yellow-700">
+                <div class="text-yellow-300 text-sm font-semibold mb-2"><i class="fas fa-vial"></i> Unique Medicines</div>
+                <div class="text-white text-3xl font-bold">
+                    <% 
+                        let uniqueMeds = new Set();
+                        if (typeof prescriptions !== 'undefined') {
+                            prescriptions.forEach(p => uniqueMeds.add(p.medicineName));
+                        }
+                    %>
+                    <%= uniqueMeds.size %>
+                </div>
+            </div>
+            <div class="bg-gradient-to-br from-purple-900 to-purple-800 rounded-lg p-6 border border-purple-700">
+                <div class="text-purple-300 text-sm font-semibold mb-2"><i class="fas fa-users"></i> Patients Prescribed</div>
+                <div class="text-white text-3xl font-bold">
+                    <% 
+                        let uniquePatients = new Set();
+                        if (typeof prescriptions !== 'undefined') {
+                            prescriptions.forEach(p => uniquePatients.add(p.patientHash));
+                        }
+                    %>
+                    <%= uniquePatients.size %>
+                </div>
+            </div>
+        </div>
+    </main>
+    </div>
+</body>
+</html>
